@@ -1,11 +1,103 @@
-<!DOCTYPE htpl>
-<html</html> 
-  <head></head> 
-  <title>PROVA</title> 
-</head> 
-  <body></body> 
-   <div></div> 
-  <h1>HOLA</h1> 
-</html>div> 
-</body> 
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+<meta charset="UTF-8">
+<title>NetFlix</title>
+<link rel="icon" type="images/png" href="images/labflixxxx.png">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css?family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+<header>
+<input type="checkbox" id="chk1">
+<div class="logo">
+<h2>Boxeo</h2>
+</div>
+<ul>
+<li><a href="https://boxrec.com/">Inici</a></li>
+<li><a href="https://www.wbcboxing.com/">Campions</a></li>
+<li><a href="https://www.wbaboxing.com/">Rànquings</a></li>
+<li><a href="https://worldboxing.org/">Competicions</a></li>
+<label for="chk1" class="menu-close">
+<i class="fa fa-times" aria-hidden="true"></i>
+</label>
+</ul>
+<div class="search">
+<input type="text" name="search" id="srch"
+required placeholder="Noms, Cognoms, Jocs, Nivells">
+<button type="submit"><a href="http://ellaboratori.cat/~ellab2021/laable/">Cerca</a></button>
+</div>
+<label for="chk1" class="menu-open">
+<i class="fa fa-bars" aria-hidden="true"></i>
+</label>
+</header>
+<section> 
+<div class="Prova">
+    <video controls poster="images/01.jpg" preload="metadata" width="100%" height="450">
+        <source src="videoplayback.mp4" type="video/mp4">
+    </video>
+</div>
+
+<</div> 
+<div style="color: white; width: 90%; margin: 30px auto;">
+    <h2>Boxejadors</h2>
+    <p><b>Muhammad Ali:</b> llegenda dels pesos pesants, famós per la seva velocitat.</p>
+    <p><b>Mike Tyson:</b> el campió del món dels pesos pesants més jove de la història.</p>
+    <p><b>Katie Taylor:</b> irlandesa, campiona olímpica i campiona del món.</p>
+    <p><a href="https://boxrec.com/" style="color: red;">Més informació sobre boxa</a></p>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slides');
+const dots = document.querySelectorAll('.column');
+let slideIndex = 0;
+showSlide();
+function showSlide(n)
+{
+if (slideIndex > slides.length - 1)
+{
+slideIndex = 0;
+}
+if(slideIndex < 0)
+{
+slideIndex = slides.length -1;
+}
+for (let i=0; i<slides.length; i++)
+{
+slides[i].style.display = "none";
+}
+for (let i=0; i<dots.length; i++)
+{
+dots[i].className = dots [i].className.replace("active", "");
+}
+slides[slideIndex].style.display ="block";
+dots[slideIndex].className += " active";
+}
+dots.forEach((item, index) =>{
+item.addEventListener('click', ()=>{
+showSlide(slideIndex = index);
+})
+});
+const nav = document.querySelector('.nav');
+const prev = document.querySelector('.prev');
+const next = document.querySelector('.next');
+next.addEventListener('click', ()=>{
+nav.scrollLeft += dots[0].offsetWidth;
+showSlide(slideIndex += 1);
+if(slideIndex === 0)
+{
+nav.scrollLeft = 0;
+}
+})
+prev.addEventListener('click', ()=>{
+nav.scrollLeft -= dots[0].offsetWidth;
+showSlide(slideIndex -= 1);
+if(slideIndex === slides.length -1)
+{
+nav.scrollLeft = nav.scrollWidth;
+}
+})
+</script>
+</body>
 </html>
